@@ -12,7 +12,8 @@ Drowse: a cozy, lo-fi ambient scene player for falling asleep, for Windows 10/11
 - Screenshots (works on this PC): `Drowse.exe --shot <sceneIndex> <out.png>` renders 150 frames at a fixed 1/30 s step and saves the scene's render texture. Read the PNG to check looks. It captures the scene texture only, not the shader pass, the HUD or the dim overlay unless the code says otherwise (`claude/file-map.md`).
 - Test-only: `SLEEPY_ROTATE_SECS=4` (with auto-rotate on in the settings) makes auto-rotate switch every 4 seconds; `SLEEPY_AUDIO_STATS=1` also prints a line each time the scene changes.
 - Sound check: `Drowse.exe --bench` renders 30 s of every layer with no device and prints speed, level and which layers loaded a real recording. `set SLEEPY_AUDIO_STATS=1` before a normal run prints the audio callback count and slowest callback when the app closes normally; a slowest callback near 200 ms means audible stutter.
-- Speed check: `Drowse.exe --perf` (frame times, garbage collections, start-up). Animal check: `Drowse.exe --animals sheet.png`. Release zips: `Make Release.bat` makes a full zip and a small update zip (no sounds; add `-WithSounds` to the script when a sound changed).
+- Speed check: `Drowse.exe --perf` (frame times, garbage collections, start-up). Animal check: `Drowse.exe --animals sheet.png`. Release zips: `Make Release.bat` makes a full zip and a small update zip (no sounds; add `-WithSounds` to the script when a sound changed) through the shared release kit (`..\claude\kit\release\`); `tools\make-release.ps1 -Upload -Notes ...` publishes them as a GitHub release, only when I ask.
+- Updates: the updater is Raykit's (`..\raykit\src\Updater.cs`, which started as Drowse's own), so `..\raykit` must sit next to this folder to build. The prompt, menu page and settings stay in `Program.cs` and `Menu.cs`. Test: `RAYKIT_UPDATE_FEED` (a local fake release JSON) with `SLEEPY_TEST_INSTALL=1`.
 - Smoke test after every change: `claude/qa-plan.md` section 3.
 
 ## Architecture
@@ -54,7 +55,8 @@ Flat project: all `.cs` files in the repo root, no namespaces. `Assets/**` (reco
 
 ## Bookkeeping
 - At session start, read claude/file-map.md, claude/session-log.md and claude/vision.md before searching the code. The code wins if they disagree; flag the mismatch.
-- `Version` in `Program.cs` shows in the window title and names the release zip. Raise it before each `Make Release.bat`.
+- `Version` in `Program.cs` shows in the window title and names the release zip. It already uses `major.minor.patch`; bump it per `claude/versioning.md` (tweak = patch, feature = minor) and before each `Make Release.bat`.
+- `README.md` follows `claude/readme-format.md` (user-facing only, Drowse format); convert an old README the next time you work here.
 
 ## Wrap up
 When I say "wrap up", do all of these:

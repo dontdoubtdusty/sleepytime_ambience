@@ -22,4 +22,9 @@
     <PackageReference Include="Raylib-cs" Version="8.1.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Raykit: only its Updater is used (GitHub Releases check and in-place install). It must stay a sibling folder. -->
+    <ProjectReference Include="../raykit/Raykit.csproj" />
+  </ItemGroup>
+
 </Project>

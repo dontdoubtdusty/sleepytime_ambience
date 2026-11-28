@@ -21,7 +21,8 @@ Line counts are rough (refreshed Nov 9, 2026). Files over ~400 lines are marked 
 | `Clocks.cs` | 70 | The time every clock shows (`Clocks.Seconds`, `Hour`, `Hands`, `Text`): real local time when `Settings.RealTime` is on, otherwise a random start time at launch running at normal speed. Also `DrawLed` (red seven-segment display, used on the observation window wall) and `DrawFace`, the shared round analog face used by the library, cabin, attic, city and fireplace clocks. |
 | `UiText.cs` | 28 | The text font (Lora from `Assets/Lora.ttf`, smooth-scaled; falls back to raylib's default). All on-screen text goes through `UiText.Draw` / `Measure`. |
 | `Gfx.cs` | 150 | Drawing helpers shared by scenes: size constants (`W`, `H`), color helpers (`C`, `Lerp`, `WithA`), `Glow` (soft radial light, use with additive blending), `Tri` (triangle in any point order), `Vignette`, `DrawPine`. Also the `Fire` class: particle flames and embers (fireplace and cabin). |
-| `Drowse.csproj` | 25 | Project file. WinExe, assembly `Drowse`, net10.0, unsafe allowed (raylib sample pointers), `Assets/**` copied to build and publish output. |
+| `Drowse.csproj` | 30 | Project file. WinExe, assembly `Drowse`, net10.0, unsafe allowed (raylib sample pointers), `Assets/**` copied to build and publish output, reference to `../raykit` (for its Updater). |
+| (updater) | - | `Updater.cs` moved to Raykit (`../raykit/src/Updater.cs`), used as `Updater` through an alias at the top of `Program.cs`. Release zips: `tools/make-release.ps1` calls the shared release kit. |
 
 ## Scenes (`Scenes/`, one file per scene; order in the array in `Program.cs` sets keys 1-9, 0, then F1-F4)
 

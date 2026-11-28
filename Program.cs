@@ -2,6 +2,7 @@
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using Raylib_cs;
+using Updater = Raykit.Updater;   // the shared updater (raykit/src/Updater.cs), which started as Drowse's own
 
 // Drowse: procedural, fully offline ambient scenes.
 // Dev helper:  Drowse --shot <sceneIndex> <out.png>   renders a few seconds and saves a screenshot.
@@ -46,7 +47,7 @@ if (shotPath != null) { settings.Scene = shotScene; settings.TimerMinutes = 0; s
 
 Raylib.SetConfigFlags(args.Contains("--perf") ? ConfigFlags.ResizableWindow : ConfigFlags.ResizableWindow | ConfigFlags.VSyncHint);
 // App version, shown in the window title; tools\make-release.ps1 reads it to name the zip.
-const string Version = "1.2.0";
+const string Version = "1.2.1";
 Raylib.InitWindow(1280, 720, $"Drowse {Version}");
 Lap("window open");
 // Window and taskbar icon (the exe's own icon comes from icon.ico in the project file).
@@ -133,7 +134,7 @@ float msg = 0;
 string msgText = "";
 
 // Updates: one quiet check a few seconds after launch (unless switched off), and the soft pop-up when one is ready.
-var updater = new Updater(Version);
+var updater = new Updater("Drowse", "dontdoubtdusty/sleepytime_ambience", Version);
 bool launchCheck = shotPath == null && settings.CheckUpdates && Environment.GetEnvironmentVariable("SLEEPY_NO_UPDATE") == null;
 if (shotPath == null) Updater.CleanupSoon();
 if (launchCheck) updater.Check(4000);
@@ -309,8 +310,8 @@ var menu = new MenuModel
     Credits = credits,
     Quit = () => quit = true,
     OpenScreenshots = () => OpenFolder(ScreenshotDir()),
-    OpenWebsite = () => OpenUrl(Updater.HomePage),
-    OpenDownloadPage = () => OpenUrl(Updater.ReleasesPage),
+    OpenWebsite = () => OpenUrl(updater.HomePage),
+    OpenDownloadPage = () => OpenUrl(updater.ReleasesPage),
     ResetSettings = ResetSettings,
     CheckNow = () => updater.Check(),
     InstallUpdate = () => updater.Install(),
