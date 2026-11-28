@@ -1,6 +1,6 @@
 # Session Log
 
-Session count: 1.
+Session count: 2.
 
 **Writing this log:** one row per session, one or two lines: what was built or decided, anything left open. Design decisions go in `vision.md`, tuning pointers in the file map's "Where to find things".
 
@@ -17,6 +17,7 @@ Session count: 1.
 | # | Date | What happened |
 |---|---|---|
 | 1 | 2026-11-09 | Built the app from scratch: Raylib-cs scenes in a 640x360 texture (fireplace, snowy cabin, night forest, rainy library), sleep timer with fade, dim, fullscreen, saved settings, keep-awake. First audio was synthesized through raylib audio streams and stuttered constantly: polling the stream from the render loop could not keep up (a worker thread and a bigger buffer did not fix it). Rewrote sound on NAudio/WASAPI (Windows pulls samples; slowest callback measured 2.25 ms against a 200 ms cushion) and replaced every synthesized sound with a real recording from OpenGameArt; synth stays as a fallback. Published a Release build to `dist/` with a Desktop shortcut. Committed and pushed. Created this `claude/` folder from the birb-box pattern. Then built, in order: the lo-fi shader (`Assets/lofi.fs`; fixed a cyan flare on bright spots by clamping before the contrast curve), brown and pink noise layers, auto-rotate (R key; verified with a 4-second test interval: it moved Cabin, Forest, Library on schedule), the clickable control panel (`Controls.cs`), a sleeping cat in the fireplace scene, six new scenes (train, seaside, tent, observation window, aquarium, city), number keys 1-9 and 0, and the Lora font (`UiText.cs`). Split `Scenes.cs` into one file per scene under `Scenes/` and moved rain-on-glass into a shared `RainWindow`. New recordings from OpenGameArt: waves, train, ship hum, bubbles, underwater, cat purr. Found that this raylib cannot decode FLAC (waves had to use the ogg preview, so that loop is only ~12 s). Fixed the saved scene never being written. Checked by build, `--bench` (all recordings load), `--shot` of every scene with the panel, a live 12 s run (slowest audio callback 4 ms). The owner has not yet seen the new scenes run. Republished `dist/`. Not committed since the first push. |
+| 2 | 2026-11-27 | 1.2.1 (no bump: same behaviour). `Updater.cs` moved into Raykit as `Raykit.Updater` (adds a SHA-256 check of the download and release notes); Drowse references `../raykit` and aliases it in `Program.cs`. `tools/make-release.ps1` now calls the shared release kit (`-Upload -Notes` publishes). Tested on a local fake release: download, swap, restart, `.old` cleanup; a bad checksum is refused. Release zips 27.4 MB / 9.1 MB; adds cimgui.dll (from Raykit). Earlier uncommitted Fireplace and 1.2.1 work committed alongside on request. Next: publish 1.2.1 when wanted. |
 
 ## Decisions and why
 
