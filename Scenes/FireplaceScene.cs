@@ -141,15 +141,19 @@ public class FireplaceScene : Scene
         Tri(new Vector2(40, 70), new Vector2(104, 70), new Vector2(72, 52), wood);
         Raylib.DrawRectangle(36, 108, 72, 5, Shade(wood, 1.2f));
         Clocks.DrawFace(72, 91, 15, brass, C(228, 216, 186), C(40, 28, 20), null);
-        Raylib.DrawRectangle(56, 124, 32, 128, dark);
-        Raylib.DrawRectangle(58, 126, 28, 124, C(30, 22, 18));
-        // Pendulum: farthest left or right exactly when the clock ticks.
-        float a = 0.14f * MathF.Cos((pend - TickAt) * 2 * MathF.PI);
+        Raylib.DrawRectangle(51, 124, 42, 128, dark);
+        Raylib.DrawRectangle(53, 126, 38, 124, C(30, 22, 18));
+        // Pendulum: farthest left or right exactly when the clock ticks. Swing and bob size keep it inside the door (x 53 to 91).
+        float a = 0.12f * MathF.Cos((pend - TickAt) * 2 * MathF.PI);
         var pivot = new Vector2(72, 128);
         var bob = pivot + new Vector2(MathF.Sin(a), MathF.Cos(a)) * 92;
         Raylib.DrawLineEx(pivot, bob, 1.5f, C(150, 120, 60));
-        Raylib.DrawCircleV(bob, 8, brass);
-        Raylib.DrawCircleV(bob - new Vector2(2, 2), 3, C(236, 206, 130));
+        Raylib.DrawCircleV(bob, 6, brass);
+        Raylib.DrawCircleV(bob - new Vector2(1.5f, 1.5f), 2, C(236, 206, 130));
+        // Glass door over the pendulum: a faint warm tint and one soft diagonal reflection.
+        Raylib.DrawRectangle(53, 126, 38, 124, C(200, 170, 120, 18));
+        Raylib.DrawLineEx(new Vector2(58, 150), new Vector2(70, 132), 2, C(255, 230, 190, 28));
+        Raylib.DrawLineEx(new Vector2(57, 240), new Vector2(84, 196), 3, C(255, 230, 190, 16));
     }
 
     // The grandfather clock strikes the hour its own face shows (see Program.cs).
