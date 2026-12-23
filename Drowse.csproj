@@ -23,8 +23,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Raykit: only its Updater is used (GitHub Releases check and in-place install). It must stay a sibling folder. -->
-    <ProjectReference Include="../raykit/Raykit.csproj" />
+    <!-- Birb Engine: only its Updater is used (GitHub Releases check and in-place install). It must stay a sibling folder. -->
+    <ProjectReference Include="../birb-engine/BirbEngine.csproj" />
   </ItemGroup>
 
 </Project>

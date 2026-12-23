@@ -13,7 +13,7 @@ Drowse: a cozy, lo-fi ambient scene player for falling asleep, for Windows 10/11
 - Test-only: `SLEEPY_ROTATE_SECS=4` (with auto-rotate on in the settings) makes auto-rotate switch every 4 seconds; `SLEEPY_AUDIO_STATS=1` also prints a line each time the scene changes.
 - Sound check: `Drowse.exe --bench` renders 30 s of every layer with no device and prints speed, level and which layers loaded a real recording. `set SLEEPY_AUDIO_STATS=1` before a normal run prints the audio callback count and slowest callback when the app closes normally; a slowest callback near 200 ms means audible stutter.
 - Speed check: `Drowse.exe --perf` (frame times, garbage collections, start-up). Animal check: `Drowse.exe --animals sheet.png`. Release zips: `Make Release.bat` makes a full zip and a small update zip (no sounds; add `-WithSounds` to the script when a sound changed) through the shared release kit (`..\claude\kit\release\`); `tools\make-release.ps1 -Upload -Notes ...` publishes them as a GitHub release, only when I ask.
-- Updates: the updater is Raykit's (`..\raykit\src\Updater.cs`, which started as Drowse's own), so `..\raykit` must sit next to this folder to build. The prompt, menu page and settings stay in `Program.cs` and `Menu.cs`. Test: `RAYKIT_UPDATE_FEED` (a local fake release JSON) with `SLEEPY_TEST_INSTALL=1`.
+- Updates: the updater is Birb Engine's (`..\birb-engine\src\Updater.cs`, which started as Drowse's own), so `..\birb-engine` must sit next to this folder to build. The prompt, menu page and settings stay in `Program.cs` and `Menu.cs`. Test: `BIRB_ENGINE_UPDATE_FEED` (a local fake release JSON) with `SLEEPY_TEST_INSTALL=1`.
 - Smoke test after every change: `claude/qa-plan.md` section 3.
 
 ## Architecture

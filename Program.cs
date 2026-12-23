@@ -2,7 +2,7 @@
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using Raylib_cs;
-using Updater = Raykit.Updater;   // the shared updater (raykit/src/Updater.cs), which started as Drowse's own
+using Updater = BirbEngine.Updater;   // the shared updater (birb-engine/src/Updater.cs), which started as Drowse's own
 
 // Drowse: procedural, fully offline ambient scenes.
 // Dev helper:  Drowse --shot <sceneIndex> <out.png>   renders a few seconds and saves a screenshot.
