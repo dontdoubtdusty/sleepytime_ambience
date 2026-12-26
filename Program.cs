@@ -47,7 +47,7 @@ if (shotPath != null) { settings.Scene = shotScene; settings.TimerMinutes = 0; s
 
 Raylib.SetConfigFlags(args.Contains("--perf") ? ConfigFlags.ResizableWindow : ConfigFlags.ResizableWindow | ConfigFlags.VSyncHint);
 // App version, shown in the window title; tools\make-release.ps1 reads it to name the zip.
-const string Version = "1.2.1";
+const string Version = "1.2.2";
 Raylib.InitWindow(1280, 720, $"Drowse {Version}");
 Lap("window open");
 // Window and taskbar icon (the exe's own icon comes from icon.ico in the project file).
@@ -276,7 +276,9 @@ void ToggleFullscreen()
         var mp = Raylib.GetMonitorPosition(m);
         Raylib.SetWindowState(ConfigFlags.UndecoratedWindow);
         Raylib.SetWindowPosition((int)mp.X, (int)mp.Y);
-        Raylib.SetWindowSize(Raylib.GetMonitorWidth(m), Raylib.GetMonitorHeight(m));
+        // One pixel taller than the monitor: at exactly its size Windows gives the game the whole screen, which hides
+        // always-on-top windows such as a pop out video. The extra row is off the bottom edge.
+        Raylib.SetWindowSize(Raylib.GetMonitorWidth(m), Raylib.GetMonitorHeight(m) + 1);
     }
     else
     {
@@ -469,7 +471,7 @@ while (!Raylib.WindowShouldClose() && !quit)
     int sw = Raylib.GetScreenWidth(), sh = Raylib.GetScreenHeight();
     float scale = Math.Min(sw / (float)Gfx.W, sh / (float)Gfx.H);
     float dw = Gfx.W * scale, dh = Gfx.H * scale;
-    var dest = new Rectangle((sw - dw) / 2, (sh - dh) / 2, dw, dh);
+    var dest = new Rectangle(MathF.Floor((sw - dw) / 2), MathF.Floor((sh - dh) / 2), dw, dh);
     Raylib.BeginDrawing();
     Raylib.ClearBackground(Color.Black);
     DrawShaded(dest, (float)Raylib.GetTime());

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.2 (2026-12-26)
+- In fullscreen, always-on-top windows such as a pop out video now stay visible over the scene.
+
 ## 1.2.1 (2026-11-27)
 - Updates are checked against the download before they install, and the update prompt shows what changed.
 
