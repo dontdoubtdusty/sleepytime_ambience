@@ -55,8 +55,8 @@ Flat project: all `.cs` files in the repo root, no namespaces. `Assets/**` (reco
 
 ## Bookkeeping
 - At session start, read claude/file-map.md, claude/session-log.md and claude/vision.md before searching the code. The code wins if they disagree; flag the mismatch.
-- `Version` in `Program.cs` shows in the window title and names the release zip. It already uses `major.minor.patch`; bump it per `claude/versioning.md` (tweak = patch, feature = minor) and before each `Make Release.bat`.
-- `README.md` follows `claude/readme-format.md` (user-facing only, Drowse format); convert an old README the next time you work here.
+- `Version` in `Program.cs` shows in the window title and names the release zip. It already uses `major.minor.patch`; bump it per `../claude/versioning.md` (tweak = patch, feature = minor) and before each `Make Release.bat`.
+- `README.md` follows `../claude/readme-format.md` (user-facing only, Drowse format); convert an old README the next time you work here.
 
 ## Wrap up
 When I say "wrap up", do all of these:
